@@ -1,4 +1,10 @@
 
+      - name: Fix OCR compatibility
+        run: |
+          FILE=$(find project -name LocalOcr.kt -print -quit)
+          sed -i 's/tess.init(dataPath, "fas", TessBaseAPI.OEM_LSTM_ONLY)/tess.init(dataPath, "fas")/' "$FILE"
+          sed -i 's/tess.recycle()/tess.end()/' "$FILE"
+
 name: Build Android APK
 
 on:
