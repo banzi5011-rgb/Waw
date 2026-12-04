@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -27,12 +28,6 @@ jobs:
 
       - name: Extract project
         run: unzip -q WordHelperApp-ready.zip -d project
-
-      - name: Fix OCR compatibility
-        run: |
-          FILE=$(find project -name LocalOcr.kt -print -quit)
-          sed -i 's/TessBaseAPI.OEM_LSTM_ONLY/TessBaseAPI.OEM_DEFAULT/' "$FILE"
-          sed -i 's/tess.recycle()/tess.end()/' "$FILE"
 
       - name: Build APK
         run: |
